@@ -13,6 +13,12 @@ export const paletteDay = {
   border: "#C0C0C0",
   borderMuted: "#D4D4D4",
 
+  userSurface: "#DCE2EE",
+  pendingSurface: "#DEE3EC",
+  errorSurface: "#F0DDDF",
+  selectSurface: "#C7D2E6",
+  searchSurface: "#F1DDB4",
+
   blue: "#2E5CB8",
   cyan: "#0E7490",
   amber: "#92400E",

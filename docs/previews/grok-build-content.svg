@@ -18,7 +18,7 @@
 <text x="234.4" y="134" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">.                                                     </text>
 <text x="16.0" y="160" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                                                                </text>
 <text x="16.0" y="186" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> </text>
-<text x="24.4" y="186" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(62,66,74)">│ </text>
+<text x="24.4" y="186" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(187,154,247)">│ </text>
 <text x="41.2" y="186" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(200,200,200)">Secondary text stays readable on the matching terminal background.</text>
 <text x="595.6" y="186" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">           </text>
 <text x="16.0" y="212" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                                                                </text>
@@ -37,16 +37,16 @@
 <text x="83.2" y="342" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> count: </text>
 <text x="150.4" y="342" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(125,207,255)">number</text>
 <text x="200.8" y="342" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> = </text>
-<text x="226.0" y="342" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(200,200,200)">3</text>
+<text x="226.0" y="342" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(224,175,104)">3</text>
 <text x="234.4" y="342" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">;                                                     </text>
 <text x="16.0" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">   </text>
 <text x="41.2" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(122,162,247)">if</text>
 <text x="58.0" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> (count &gt; </text>
-<text x="142.0" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(200,200,200)">0</text>
+<text x="142.0" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(224,175,104)">0</text>
 <text x="150.4" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">) </text>
 <text x="167.2" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(125,207,255)">console</text>
 <text x="226.0" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">.log(</text>
-<text x="268.0" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(200,200,200)">&quot;ready&quot;</text>
+<text x="268.0" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(158,206,106)">&quot;ready&quot;</text>
 <text x="326.8" y="368" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">);                                         </text>
 <text x="16.0" y="394" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> </text>
 <text x="24.4" y="394" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(43,46,53)">```</text>
@@ -85,37 +85,37 @@
 <rect x="16.0" y="649" width="672" height="26" fill="rgb(20,20,20)"/>
 <text x="16.0" y="668" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                                                                </text>
 <text x="16" y="708" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="11" letter-spacing="0.5" fill="rgba(128,128,128,0.9)">real Pi tool error</text>
-<rect x="16.0" y="741" width="672" height="26" fill="rgb(20,20,20)"/>
+<rect x="16.0" y="741" width="672" height="26" fill="rgb(40,27,32)"/>
 <text x="16.0" y="760" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                                                                </text>
-<rect x="16.0" y="767" width="8.4" height="26" fill="rgb(20,20,20)"/>
+<rect x="16.0" y="767" width="8.4" height="26" fill="rgb(40,27,32)"/>
 <text x="16.0" y="786" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> </text>
-<rect x="24.4" y="767" width="142.8" height="26" fill="rgb(20,20,20)"/>
+<rect x="24.4" y="767" width="142.8" height="26" fill="rgb(40,27,32)"/>
 <text x="24.4" y="786" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(122,162,247)">$ npm run missing</text>
-<rect x="167.2" y="767" width="520.8000000000001" height="26" fill="rgb(20,20,20)"/>
+<rect x="167.2" y="767" width="520.8000000000001" height="26" fill="rgb(40,27,32)"/>
 <text x="167.2" y="786" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                                              </text>
-<rect x="16.0" y="793" width="672" height="26" fill="rgb(20,20,20)"/>
+<rect x="16.0" y="793" width="672" height="26" fill="rgb(40,27,32)"/>
 <text x="16.0" y="812" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                                                                </text>
-<rect x="16.0" y="819" width="8.4" height="26" fill="rgb(20,20,20)"/>
+<rect x="16.0" y="819" width="8.4" height="26" fill="rgb(40,27,32)"/>
 <text x="16.0" y="838" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> </text>
-<rect x="24.4" y="819" width="193.20000000000002" height="26" fill="rgb(20,20,20)"/>
+<rect x="24.4" y="819" width="193.20000000000002" height="26" fill="rgb(40,27,32)"/>
 <text x="24.4" y="838" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(200,200,200)">Missing script: missing</text>
-<rect x="217.6" y="819" width="470.40000000000003" height="26" fill="rgb(20,20,20)"/>
+<rect x="217.6" y="819" width="470.40000000000003" height="26" fill="rgb(40,27,32)"/>
 <text x="217.6" y="838" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                                        </text>
-<rect x="16.0" y="845" width="8.4" height="26" fill="rgb(20,20,20)"/>
+<rect x="16.0" y="845" width="8.4" height="26" fill="rgb(40,27,32)"/>
 <text x="16.0" y="864" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> </text>
-<rect x="24.4" y="845" width="336" height="26" fill="rgb(20,20,20)"/>
+<rect x="24.4" y="845" width="336" height="26" fill="rgb(40,27,32)"/>
 <text x="24.4" y="864" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(200,200,200)">Check the package scripts and try again.</text>
-<rect x="360.4" y="845" width="327.6" height="26" fill="rgb(20,20,20)"/>
+<rect x="360.4" y="845" width="327.6" height="26" fill="rgb(40,27,32)"/>
 <text x="360.4" y="864" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                       </text>
-<rect x="16.0" y="871" width="672" height="26" fill="rgb(20,20,20)"/>
+<rect x="16.0" y="871" width="672" height="26" fill="rgb(40,27,32)"/>
 <text x="16.0" y="890" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                                                                </text>
-<rect x="16.0" y="897" width="8.4" height="26" fill="rgb(20,20,20)"/>
+<rect x="16.0" y="897" width="8.4" height="26" fill="rgb(40,27,32)"/>
 <text x="16.0" y="916" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> </text>
-<rect x="24.4" y="897" width="75.60000000000001" height="26" fill="rgb(20,20,20)"/>
+<rect x="24.4" y="897" width="75.60000000000001" height="26" fill="rgb(40,27,32)"/>
 <text x="24.4" y="916" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(136,144,159)">Took 0.0s</text>
-<rect x="100.0" y="897" width="588" height="26" fill="rgb(20,20,20)"/>
+<rect x="100.0" y="897" width="588" height="26" fill="rgb(40,27,32)"/>
 <text x="100.0" y="916" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                                                      </text>
-<rect x="16.0" y="923" width="672" height="26" fill="rgb(20,20,20)"/>
+<rect x="16.0" y="923" width="672" height="26" fill="rgb(40,27,32)"/>
 <text x="16.0" y="942" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1">                                                                                </text>
 <text x="16" y="982" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="11" letter-spacing="0.5" fill="rgba(128,128,128,0.9)">real Pi Diff — added / removed / context</text>
 <text x="16.0" y="1008" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(200,200,200)"> 1 const mode = settings.motion;</text>

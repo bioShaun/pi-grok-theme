@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Color-layer polish for companion use: pi-open-tui owns Header/Footer chrome, so visual work lands on Pi core theme tokens. All five themes gain tinted surfaces — cool-blue user messages and running tools, soft-red tool errors, blue-tinted selection, amber search highlights, violet quote rails. `grok-build` syntax adds green strings and amber numbers; thinking effort becomes a visible ramp (dark: dim→muted→fgSecondary→blue→purple→amber; companion ramps stay ≥4.5:1 on canvas/editor surfaces, day uses darker effort hues). Shared surface vars live in the palettes; companion effort hues are overlay vars.
+- Document the chrome ownership boundary in `docs/open-tui.md` (§分工边界与优化方向) and `AGENTS.md` so future visual work targets the color layer instead of rebuilding footer/header chrome. Note: joint open-tui previews still reflect pi-open-tui 0.3.10; 0.4.x changed the package layout and needs a preview-script adaptation before regeneration.
 - Add automatic pi-open-tui companion ownership, with explicit integration modes applied on reload.
 - Add `grok-open` / `grok-open-day` themes with readable effort labels, explicit body text and tinted tool errors.
 - Add daily/diagnostic open-tui density presets with atomic, preserving configuration merges.

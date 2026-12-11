@@ -22,22 +22,22 @@ export const overlayCoding = {
     text: "",
     thinkingText: "purple",
 
-    selectedBg: "surface3",
+    selectedBg: "selectSurface",
     scrollbarThumb: "border",
 
-    searchMatchBg: "surface3",
+    searchMatchBg: "searchSurface",
     searchMatchText: "fg",
 
-    userMessageBg: "surface2",
+    userMessageBg: "userSurface",
     userMessageText: "fg",
 
     customMessageBg: "surface1",
     customMessageText: "fg",
     customMessageLabel: "amber",
 
-    toolPendingBg: "surface1",
+    toolPendingBg: "pendingSurface",
     toolSuccessBg: "surface1",
-    toolErrorBg: "surface1",
+    toolErrorBg: "errorSurface",
 
     toolTitle: "blue",
     toolOutput: "fgSecondary",
@@ -49,7 +49,7 @@ export const overlayCoding = {
     mdCodeBlock: "fg",
     mdCodeBlockBorder: "borderMuted",
     mdQuote: "fgSecondary",
-    mdQuoteBorder: "border",
+    mdQuoteBorder: "purple",
     mdHr: "borderMuted",
     mdListBullet: "cyan",
 
@@ -68,11 +68,11 @@ export const overlayCoding = {
     syntaxPunctuation: "fgSecondary",
 
     thinkingOff: "borderMuted",
-    thinkingMinimal: "borderMuted",
-    thinkingLow: "border",
-    thinkingMedium: "border",
-    thinkingHigh: "border",
-    thinkingXhigh: "dim",
+    thinkingMinimal: "dim",
+    thinkingLow: "muted",
+    thinkingMedium: "fgSecondary",
+    thinkingHigh: "blue",
+    thinkingXhigh: "purple",
     thinkingMax: "amber",
 
     bashMode: "amber",

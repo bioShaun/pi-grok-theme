@@ -145,7 +145,7 @@ pi --use-theme grok-build-coding
 | 主题 | 适用场景 | 视觉特色 |
 |---|---|---|
 | **`grok-build-coding`** *(推荐)* | 日常高强度编码 | 丰富语法层级（关键字 `#BB9AF7`、函数 `#7AA2F7`、类型 `#7DCFFF`）、1秒快速辨识的高对比 Diff（`#9ECE6A` / `#F7768E`）、青色 Markdown 标题、温暖的琥珀金激活边框。 |
-| **`grok-build`** | 极致单色极简主义 | 单色灰白代码语法、青色标题、轻微青蓝修饰、扁平化 `#141414` 工具背景块。 |
+| **`grok-build`** | 安静低干扰的长会话 | 克制语法配色（蓝色关键字、青色类型、绿色字符串、琥珀数字）、青色标题、着色工具表面：运行中冷蓝底、错误淡红底、搜索命中琥珀高亮。 |
 | **`grok-build-day`** | 白天与明亮环境 | 极简灰白底画布 `#EEEEEE`、清晰 `#1A1A1A` 深色文字与加深版 TokyoNight 语义色，专为日间高可读性打造。 |
 
 ---
@@ -277,7 +277,7 @@ pi-grok-theme
 │
 ├── themes/                    # Phase 1: 原生主题
 │   ├── grok-build-coding.json # GrokNight 编码主题
-│   ├── grok-build.json        # 极简单色暗色主题
+│   ├── grok-build.json        # 克制配色暗色主题
 │   └── grok-build-day.json    # GrokDay 明亮主题
 │
 ├── index.ts                   # Phase 2: UI 扩展入口与事件生命周期

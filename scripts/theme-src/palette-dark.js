@@ -13,6 +13,12 @@ export const paletteDark = {
   border: "#3E424A",
   borderMuted: "#2B2E35",
 
+  userSurface: "#191D28",
+  pendingSurface: "#161A22",
+  errorSurface: "#281B20",
+  selectSurface: "#222937",
+  searchSurface: "#3A2E15",
+
   blue: "#7AA2F7",
   cyan: "#7DCFFF",
   amber: "#E0AF68",

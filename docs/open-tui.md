@@ -2,6 +2,19 @@
 
 Grok 提供主题、光标颜色和终端标题；pi-open-tui 负责 Header、Footer、编辑器、工作状态与思考预览。Grok 默认在会话启动时检查已注册的 `open-tui` 扩展命令，并读取同一 agent 目录的 `open-tui.json`：扩展存在且未禁用时进入配合模式，不安装或清理对方的 UI，不拦截工作消息，不启动 Footer 时钟或读取 Git 计数。分支信息仍用于终端标题。
 
+## 分工边界与优化方向（长期有效）
+
+配合模式下 **Header / Footer / 编辑器 / 工作状态 / 思考预览归 pi-open-tui 所有**。本主题的视觉发力点是 **Pi 核心渲染的配色层**——pi-open-tui 不提供、由主题 token 决定的部分：
+
+- 语法高亮（`syntax*`）与 Markdown（`md*`）
+- 工具卡片表面（`toolPendingBg` / `toolSuccessBg` / `toolErrorBg`）与 Diff（`toolDiff*`）
+- 用户消息表面（`userMessageBg`）、选中与搜索高亮（`selectedBg` / `searchMatch*`）
+- 思考等级色阶（`thinking*`，pi-open-tui 的等级文字与输入框边框直接消费这些 token）
+
+**不要**在配合模式下重做 Footer/Header chrome、Git 计数、时钟或工作动画——那是重复劳动，且会与对方抢占界面。独立模式（standalone）的 chrome 代码仍保留，但新的视觉优化应优先落在主题 token 上，让两种模式同时受益。
+
+主题 JSON 由 `scripts/theme-src/`（palette + overlay）生成：改源头 → `npm run build:themes` → `npm run previews` → `npm test`。不要手改 `themes/*.json`。
+
 ## 启用
 
 安装/更新本包并 `/reload` 后执行：
@@ -31,7 +44,9 @@ Grok 提供主题、光标颜色和终端标题；pi-open-tui 负责 Header、Fo
 
 ## 视觉取舍
 
-专用主题为正文指定明确的颜色，让 pi-open-tui 使用的思考等级文字在画布和编辑器表面达到至少 4.5:1 的对比度。错误工具结果使用淡红色背景；思考正文使用柔和的辅助文字色。原有三个主题保留原来的外观。
+专用主题为正文指定明确的颜色，让 pi-open-tui 使用的思考等级文字在画布和编辑器表面达到至少 4.5:1 的对比度。思考等级使用可读的色阶（暗色 cyan→blue→purple→amber；浅色用更深的 effort 色变体），等级本身成为视觉信号。错误工具结果使用淡红色背景；思考正文使用柔和的辅助文字色。
+
+五个主题共享同一套着色表面：用户消息冷蓝底、运行中工具微蓝底、错误工具淡红底、选中项蓝调底、搜索命中琥珀底、引用块紫色竖线。暗色与浅色各自通过 `test/theme-quality.js` 的 WCAG 门禁。
 
 pi-open-tui 0.3.10 同时使用 `thinking*` token 绘制等级文字和输入框边框，因此专用主题的边框也会更亮。分别控制文字和边框，以及将提供商名称改为中性色，仍需上游提供独立映射；此版本没有修改上游源码。
 
@@ -55,3 +70,5 @@ npm run typecheck
 ```
 
 未设置 `PI_OPEN_TUI_DIR` 时，单元测试跳过可选的联合预览测试；主题、配合模式、预设保存测试仍运行。联合预览记录来源包版本、源码摘要与 Pi 版本；上游变化后应检查差异并重新生成。
+
+**已知版本漂移**：提交的联合预览基于 pi-open-tui 0.3.10（顶层 `.ts` 源码布局）。0.4.x 重构了包布局（源码移入 `extensions/` 等目录），现有预览脚本无法直接加载，需先适配脚本再重新生成联合预览。在此之前，联合预览 SVG 反映的是 0.3.10 时代的渲染，思考色阶等主题侧变化以 `themes/grok-open*.json` 为准。

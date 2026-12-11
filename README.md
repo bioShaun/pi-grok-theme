@@ -146,7 +146,7 @@ pi --use-theme grok-build-coding
 | Theme | Best For | Highlights |
 |---|---|---|
 | **`grok-build-coding`** *(Recommended)* | Daily software development | Rich syntax coloring (keywords in lavender `#BB9AF7`, functions in blue `#7AA2F7`, types in cyan `#7DCFFF`), instant diff distinction (`#9ECE6A` / `#F7768E`), cyan headings, warm amber focus borders. |
-| **`grok-build`** | Maximum monochrome minimalism | Monochromatic white/gray syntax with subtle cyan/blue accents, cyan headings, flat `#141414` tool backgrounds. |
+| **`grok-build`** | Calm, low-noise sessions | Restrained syntax (blue keywords, cyan types, green strings, amber numbers), cyan headings, tinted tool surfaces: cool blue for running, soft red for errors, amber search highlights. |
 | **`grok-build-day`** | Daylight & bright environments | Clean neutral gray `#EEEEEE` base, crisp `#1A1A1A` text with darkened TokyoNight accents for daylight coding. |
 
 ---

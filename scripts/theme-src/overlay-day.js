@@ -19,22 +19,22 @@ export const overlayDay = {
     text: "",
     thinkingText: "muted",
 
-    selectedBg: "surface3",
+    selectedBg: "selectSurface",
     scrollbarThumb: "border",
 
-    searchMatchBg: "surface3",
+    searchMatchBg: "searchSurface",
     searchMatchText: "fg",
 
-    userMessageBg: "surface2",
+    userMessageBg: "userSurface",
     userMessageText: "fg",
 
     customMessageBg: "surface1",
     customMessageText: "fg",
     customMessageLabel: "amber",
 
-    toolPendingBg: "surface1",
+    toolPendingBg: "pendingSurface",
     toolSuccessBg: "surface1",
-    toolErrorBg: "surface1",
+    toolErrorBg: "errorSurface",
 
     toolTitle: "blue",
     toolOutput: "fgSecondary",
@@ -46,7 +46,7 @@ export const overlayDay = {
     mdCodeBlock: "fg",
     mdCodeBlockBorder: "borderMuted",
     mdQuote: "fgSecondary",
-    mdQuoteBorder: "border",
+    mdQuoteBorder: "purple",
     mdHr: "borderMuted",
     mdListBullet: "cyan",
 
@@ -69,7 +69,7 @@ export const overlayDay = {
     thinkingLow: "dim",
     thinkingMedium: "muted",
     thinkingHigh: "fgSecondary",
-    thinkingXhigh: "blue",
+    thinkingXhigh: "purple",
     thinkingMax: "amber",
 
     bashMode: "amber",
