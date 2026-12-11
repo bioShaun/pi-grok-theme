@@ -7,7 +7,8 @@
  * 2. every theme explicitly defines ALL required AND optional tokens;
  * 3. variable references resolve to defined `vars` entries;
  * 4. WCAG contrast gates cover primary text, muted text, warnings, errors,
- *    and diff colors on their relevant surfaces.
+ *    diff colors on their relevant surfaces, structural rules, syntax and
+ *    Markdown colors, the search highlight pair and intra-line diff blocks.
  */
 
 import test from "node:test";
@@ -221,24 +222,104 @@ test("contrast gates: primary + muted text, warning, error on terminal backgroun
   }
 });
 
-test("contrast gates: diff colors on their tool-box surfaces", () => {
+test("contrast gates: tool box text and diff colors on every tool surface", () => {
+  const min = 4.5;
+  const surfaces = ["toolPendingBg", "toolSuccessBg", "toolErrorBg"];
+  const tokens = ["toolTitle", "toolOutput", "toolDiffAdded", "toolDiffRemoved", "toolDiffContext"];
+
+  for (const file of THEME_FILES) {
+    const theme = loadTheme(file);
+    for (const surfaceToken of surfaces) {
+      const surface = resolveColorValue(theme, theme.colors[surfaceToken]);
+      assert.ok(surface, `${file}: ${surfaceToken} must be a checkable hex color`);
+      for (const token of tokens) {
+        const fg = resolveColorValue(theme, theme.colors[token]);
+        const ratio = fg ? contrastRatio(fg, surface) : null;
+        assert.ok(ratio !== null, `${file}: ${token} must be a checkable hex color`);
+        assert.ok(
+          ratio >= min,
+          `${file}: ${token} contrast ${ratio.toFixed(2)}:1 on ${surface} is below the ${min}:1 gate`,
+        );
+      }
+    }
+  }
+});
+
+test("contrast gates: structural rules and scrollbar stay visible", () => {
+  // Non-text UI (WCAG 1.4.11): markdown rules, code fences and the fullscreen
+  // scrollbar thumb must not disappear into the canvas.
   const min = 3.0;
   for (const file of THEME_FILES) {
     const theme = loadTheme(file);
-    const fallbackBg = resolveColorValue(theme, theme.vars.terminalBg);
-    const cases = [
-      ["toolDiffAdded", "toolSuccessBg"],
-      ["toolDiffRemoved", "toolErrorBg"],
-      ["toolDiffContext", "toolPendingBg"],
-    ];
-    for (const [fgToken, bgToken] of cases) {
-      const fg = resolveColorValue(theme, theme.colors[fgToken]);
-      const surface = resolveColorValue(theme, theme.colors[bgToken]) ?? fallbackBg;
-      const ratio = fg && surface ? contrastRatio(fg, surface) : null;
-      assert.ok(ratio !== null, `${file}: ${fgToken}/${bgToken} must be checkable hex colors`);
+    for (const token of ["mdHr", "mdCodeBlockBorder", "scrollbarThumb"]) {
+      const fg = resolveColorValue(theme, theme.colors[token]);
+      assert.ok(fg, `${file}: ${token} must be a checkable hex color`);
+      for (const surfaceName of ["terminalBg", "surface1", "surface2"]) {
+        const surface = resolveColorValue(theme, theme.vars[surfaceName]);
+        const ratio = surface ? contrastRatio(fg, surface) : null;
+        assert.ok(ratio !== null, `${file}: ${token} on ${surfaceName} must be checkable hex colors`);
+        assert.ok(
+          ratio >= min,
+          `${file}: ${token} contrast ${ratio.toFixed(2)}:1 on ${surface} is below the ${min}:1 gate`,
+        );
+      }
+    }
+  }
+});
+
+test("contrast gates: syntax and markdown colors on the transcript canvas", () => {
+  const min = 4.5;
+  const tokens = [
+    "syntaxComment", "syntaxKeyword", "syntaxFunction", "syntaxVariable", "syntaxString",
+    "syntaxNumber", "syntaxType", "syntaxOperator", "syntaxPunctuation",
+    "mdHeading", "mdLink", "mdLinkUrl", "mdCode", "mdCodeBlock", "mdQuote", "mdQuoteBorder", "mdListBullet",
+  ];
+  for (const file of THEME_FILES) {
+    const theme = loadTheme(file);
+    const bg = resolveColorValue(theme, theme.vars.terminalBg);
+    for (const token of tokens) {
+      const fg = resolveColorValue(theme, theme.colors[token]);
+      assert.ok(fg, `${file}: ${token} must be a checkable hex color`);
+      const ratio = contrastRatio(fg, bg);
       assert.ok(
         ratio >= min,
-        `${file}: ${fgToken} contrast ${ratio.toFixed(2)}:1 on ${surface} is below the ${min}:1 gate`,
+        `${file}: ${token} contrast ${ratio.toFixed(2)}:1 on ${bg} is below the ${min}:1 gate`,
+      );
+    }
+  }
+});
+
+test("contrast gates: search highlight pair reads in both directions", () => {
+  // Fullscreen search paints searchMatchText on searchMatchBg and inverts the pair
+  // for the current match, so the ratio has to hold both ways.
+  const min = 4.5;
+  for (const file of THEME_FILES) {
+    const theme = loadTheme(file);
+    const text = resolveColorValue(theme, theme.colors.searchMatchText);
+    const bg = resolveColorValue(theme, theme.colors.searchMatchBg);
+    assert.ok(text && bg, `${file}: searchMatchText/searchMatchBg must be checkable hex colors`);
+    const ratio = contrastRatio(text, bg);
+    assert.ok(
+      ratio >= min,
+      `${file}: search pair contrast ${ratio.toFixed(2)}:1 is below the ${min}:1 gate`,
+    );
+  }
+});
+
+test("contrast gates: intra-line diff inverse blocks stay readable", () => {
+  // renderDiff marks changed words with inverse, which turns the tool-box surface
+  // into the text color on top of the added/removed color.
+  const min = 4.5;
+  for (const file of THEME_FILES) {
+    const theme = loadTheme(file);
+    for (const [surfaceToken, diffToken] of [["toolSuccessBg", "toolDiffAdded"], ["toolErrorBg", "toolDiffRemoved"]]) {
+      const surface = resolveColorValue(theme, theme.colors[surfaceToken]);
+      const diff = resolveColorValue(theme, theme.colors[diffToken]);
+      const ratio = surface && diff ? contrastRatio(surface, diff) : null;
+      assert.ok(ratio !== null, `${file}: ${surfaceToken}/${diffToken} must be checkable hex colors`);
+      assert.ok(
+        ratio >= min,
+        `${file}: inverse diff block ${diffToken} contrast ${ratio.toFixed(2)}:1 is below the ${min}:1 gate`,
       );
     }
   }

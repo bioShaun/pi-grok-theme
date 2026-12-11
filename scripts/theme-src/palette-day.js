@@ -7,11 +7,13 @@ export const paletteDay = {
 
   fg: "#1A1A1A",
   fgSecondary: "#3A3A3A",
+  toolAccent: "#4A4A4A",
   muted: "#585858",
   dim: "#9C9C9C",
 
   border: "#C0C0C0",
   borderMuted: "#D4D4D4",
+  rule: "#787878",
 
   userSurface: "#DCE2EE",
   pendingSurface: "#DEE3EC",
@@ -20,10 +22,11 @@ export const paletteDay = {
   searchSurface: "#F1DDB4",
 
   blue: "#2E5CB8",
+  blue1: "#0B5A70",
   cyan: "#0E7490",
   amber: "#92400E",
   purple: "#7C3AED",
   green: "#3F6212",
   red: "#B91C1C",
-  orange: "#C2410C",
+  orange: "#B83E0B",
 };

@@ -7,11 +7,13 @@ export const paletteDark = {
 
   fg: "#E1E1E1",
   fgSecondary: "#C8C8C8",
-  muted: "#88909F",
-  dim: "#686E78",
+  toolAccent: "#9A9A9A",
+  muted: "#909090",
+  dim: "#6C6C6C",
 
-  border: "#3E424A",
-  borderMuted: "#2B2E35",
+  border: "#414141",
+  borderMuted: "#2C2C2C",
+  rule: "#6A6A6A",
 
   userSurface: "#191D28",
   pendingSurface: "#161A22",
@@ -20,6 +22,7 @@ export const paletteDark = {
   searchSurface: "#3A2E15",
 
   blue: "#7AA2F7",
+  blue1: "#3A95AB",
   cyan: "#7DCFFF",
   amber: "#E0AF68",
   purple: "#BB9AF7",
