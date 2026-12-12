@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit",
     "previews": "node scripts/render-previews.js",
     "build:themes": "node scripts/build-themes.js",
-    "previews:open-tui": "node scripts/render-open-tui-preview.js"
+    "previews:open-tui": "node scripts/render-open-tui-preview.js",
+    "previews:open-content": "node scripts/render-grok-open-content.js"
   },
   "main": "./index.ts",
   "exports": {

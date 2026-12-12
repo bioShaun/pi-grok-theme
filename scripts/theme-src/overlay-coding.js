@@ -1,6 +1,11 @@
 /** @typedef {{ name: string, varsExtra?: Record<string,string>, colors: Record<string,string>, export: Record<string,string> }} ThemeOverlay */
 
-/** @type {ThemeOverlay} */
+/**
+ * grok-build-coding (full syntax density). P2: shares the Graphite semantic layer
+ * with grok-build; the lavender/blue/orange syntax family stays local so the
+ * minimal↔coding density difference is preserved.
+ * @type {ThemeOverlay}
+ */
 export const overlayCoding = {
   name: "grok-build-coding",
   varsExtra: {
@@ -20,7 +25,7 @@ export const overlayCoding = {
     muted: "muted",
     dim: "dim",
     text: "",
-    thinkingText: "purple",
+    thinkingText: "thinkingBody",
 
     selectedBg: "selectSurface",
     scrollbarThumb: "rule",
@@ -31,32 +36,33 @@ export const overlayCoding = {
     userMessageBg: "userSurface",
     userMessageText: "fg",
 
-    customMessageBg: "surface1",
+    customMessageBg: "customSurface",
     customMessageText: "fg",
     customMessageLabel: "amber",
 
     toolPendingBg: "pendingSurface",
-    toolSuccessBg: "surface1",
+    toolSuccessBg: "successSurface",
     toolErrorBg: "errorSurface",
 
-    toolTitle: "toolAccent",
-    toolOutput: "fgSecondary",
+    toolTitle: "toolTitleFg",
+    toolOutput: "toolOutputFg",
 
-    mdHeading: "cyan",
-    mdLink: "blue",
+    mdHeading: "headingIce",
+    mdLink: "linkBlue",
     mdLinkUrl: "muted",
-    mdCode: "blue1",
+    mdCode: "codeMint",
     mdCodeBlock: "fg",
     mdCodeBlockBorder: "rule",
-    mdQuote: "fgSecondary",
-    mdQuoteBorder: "muted",
+    mdQuote: "quoteFg",
+    mdQuoteBorder: "quoteRule",
     mdHr: "rule",
-    mdListBullet: "muted",
+    mdListBullet: "listBulletFg",
 
-    toolDiffAdded: "green",
-    toolDiffRemoved: "red",
-    toolDiffContext: "muted",
+    toolDiffAdded: "diffAdded",
+    toolDiffRemoved: "diffRemoved",
+    toolDiffContext: "diffContext",
 
+    // Full syntax density: purple keywords, blue functions, orange numbers.
     syntaxComment: "muted",
     syntaxKeyword: "purple",
     syntaxFunction: "blue",
@@ -67,13 +73,13 @@ export const overlayCoding = {
     syntaxOperator: "fgSecondary",
     syntaxPunctuation: "fgSecondary",
 
-    thinkingOff: "borderMuted",
-    thinkingMinimal: "dim",
-    thinkingLow: "muted",
-    thinkingMedium: "fgSecondary",
-    thinkingHigh: "blue",
-    thinkingXhigh: "purple",
-    thinkingMax: "amber",
+    thinkingOff: "rampOff",
+    thinkingMinimal: "rampMinimal",
+    thinkingLow: "rampLow",
+    thinkingMedium: "rampMedium",
+    thinkingHigh: "rampHigh",
+    thinkingXhigh: "rampXhigh",
+    thinkingMax: "rampMax",
 
     bashMode: "amber",
   },

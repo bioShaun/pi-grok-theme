@@ -148,20 +148,27 @@ test("failure hides counts, retains branch, and can recover", async () => {
 
 test("provider aborts a timed-out read and reports error", async () => {
   let observedAbort = false;
-  const provider = new GitStatusProvider({
-    onChange() {},
-    timeoutMs: 10,
-    reader: (_cwd, { signal }) => new Promise((resolve) => {
-      signal.addEventListener("abort", () => {
-        observedAbort = true;
-        resolve({ state: "error" });
-      }, { once: true });
-    }),
-  });
-  provider.setContext("/repo");
-  await provider.refresh();
-  assert.equal(observedAbort, true);
-  assert.deepEqual(provider.getSnapshot(), { state: "error" });
+  // The provider's abort timer is unref'd (production must not stay alive for git
+  // polling). Keep the test loop alive so the 10ms timeout can actually fire.
+  const keepAlive = setTimeout(() => {}, 1000);
+  try {
+    const provider = new GitStatusProvider({
+      onChange() {},
+      timeoutMs: 10,
+      reader: (_cwd, { signal }) => new Promise((resolve) => {
+        signal.addEventListener("abort", () => {
+          observedAbort = true;
+          resolve({ state: "error" });
+        }, { once: true });
+      }),
+    });
+    provider.setContext("/repo");
+    await provider.refresh();
+    assert.equal(observedAbort, true);
+    assert.deepEqual(provider.getSnapshot(), { state: "error" });
+  } finally {
+    clearTimeout(keepAlive);
+  }
 });
 
 test("branch-only reads request no counts", async () => {

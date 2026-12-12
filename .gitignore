@@ -17,3 +17,11 @@ skills-lock.json
 .codex-task-state/
 .scratch/grok-open-tui/
 .scratch/implementation/
+.scratch/grok-graphite/artifacts/
+.scratch/grok-graphite/assets/
+.scratch/grok-graphite/head-check/
+.scratch/grok-graphite/tools/
+.scratch/grok-graphite/p2/before/
+.scratch/grok-graphite/p2/after/
+.scratch/grok-graphite/asset-urls.json
+.scratch/grok-graphite/grok-graphite-comparison.html

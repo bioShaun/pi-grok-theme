@@ -1,6 +1,12 @@
 /** @typedef {{ name: string, varsExtra?: Record<string,string>, colors: Record<string,string>, export: Record<string,string> }} ThemeOverlay */
 
-/** @type {ThemeOverlay} */
+/**
+ * grok-build-day. P2: references the independently tuned light semantic layer in
+ * palette-day.js (tool hierarchy, surfaces, diff≠state, readable thinking ramp).
+ * Markdown heading/code/link keep the day hues (cyan/teal/blue); full syntax
+ * density stays local. grok-open-day inherits this via companionOverlay().
+ * @type {ThemeOverlay}
+ */
 export const overlayDay = {
   name: "grok-build-day",
   colors: {
@@ -17,7 +23,7 @@ export const overlayDay = {
     muted: "muted",
     dim: "dim",
     text: "",
-    thinkingText: "muted",
+    thinkingText: "thinkingBody",
 
     selectedBg: "selectSurface",
     scrollbarThumb: "rule",
@@ -28,16 +34,16 @@ export const overlayDay = {
     userMessageBg: "userSurface",
     userMessageText: "fg",
 
-    customMessageBg: "surface1",
+    customMessageBg: "customSurface",
     customMessageText: "fg",
     customMessageLabel: "amber",
 
     toolPendingBg: "pendingSurface",
-    toolSuccessBg: "surface1",
+    toolSuccessBg: "successSurface",
     toolErrorBg: "errorSurface",
 
-    toolTitle: "toolAccent",
-    toolOutput: "fgSecondary",
+    toolTitle: "toolTitleFg",
+    toolOutput: "toolOutputFg",
 
     mdHeading: "cyan",
     mdLink: "blue",
@@ -50,9 +56,9 @@ export const overlayDay = {
     mdHr: "rule",
     mdListBullet: "muted",
 
-    toolDiffAdded: "green",
-    toolDiffRemoved: "red",
-    toolDiffContext: "muted",
+    toolDiffAdded: "diffAdded",
+    toolDiffRemoved: "diffRemoved",
+    toolDiffContext: "diffContext",
 
     syntaxComment: "muted",
     syntaxKeyword: "purple",
@@ -64,13 +70,13 @@ export const overlayDay = {
     syntaxOperator: "fgSecondary",
     syntaxPunctuation: "fgSecondary",
 
-    thinkingOff: "borderMuted",
-    thinkingMinimal: "border",
-    thinkingLow: "dim",
-    thinkingMedium: "muted",
-    thinkingHigh: "fgSecondary",
-    thinkingXhigh: "purple",
-    thinkingMax: "amber",
+    thinkingOff: "rampOff",
+    thinkingMinimal: "rampMinimal",
+    thinkingLow: "rampLow",
+    thinkingMedium: "rampMedium",
+    thinkingHigh: "rampHigh",
+    thinkingXhigh: "rampXhigh",
+    thinkingMax: "rampMax",
 
     bashMode: "amber",
   },

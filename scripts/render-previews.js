@@ -10,6 +10,7 @@
  * Usage: npm run previews   (regenerates docs/previews/*.svg)
  */
 
+import "./preview-color-env.js";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import * as os from "node:os";
@@ -121,21 +122,23 @@ const BASIC_SGR = {
 /** Walk a styled line, grouping runs of identical SGR state. */
 export function parseAnsiRuns(line) {
   const runs = [];
-  let fg = null, bg = null, bold = false, italic = false, underline = false;
+  let fg = null, bg = null, bold = false, italic = false, underline = false, inverse = false;
   const sgr = /\x1b\[([0-9;]*)m/g;
   let start = 0;
   for (const match of line.matchAll(sgr)) {
-    if (match.index > start) runs.push({ text: line.slice(start, match.index), fg, bg, bold, italic, underline });
+    if (match.index > start) runs.push({ text: line.slice(start, match.index), fg, bg, bold, italic, underline, inverse });
     const codes = (match[1] || "0").split(";").map(Number);
     for (let i = 0; i < codes.length; i++) {
       const code = codes[i];
-      if (code === 0) { fg = bg = null; bold = italic = underline = false; }
+      if (code === 0) { fg = bg = null; bold = italic = underline = inverse = false; }
       else if (code === 1) bold = true;
       else if (code === 22) bold = false;
       else if (code === 3) italic = true;
       else if (code === 23) italic = false;
       else if (code === 4) underline = true;
       else if (code === 24) underline = false;
+      else if (code === 7) inverse = true;
+      else if (code === 27) inverse = false;
       else if (code === 39) fg = null;
       else if (code === 49) bg = null;
       else if ((code === 38 || code === 48) && codes[i + 1] === 2) {
@@ -147,13 +150,17 @@ export function parseAnsiRuns(line) {
     }
     start = match.index + match[0].length;
   }
-  if (start < line.length) runs.push({ text: line.slice(start), fg, bg, bold, italic, underline });
+  if (start < line.length) runs.push({ text: line.slice(start), fg, bg, bold, italic, underline, inverse });
   return runs;
 }
 
 /** Escape XML entities. */
 const xmlEscape = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+/** Strip every OSC sequence (hyperlinks, OSC 133 prompt zones, …) — BEL- or ST-terminated.
+ * UserMessageComponent emits OSC 133 A/B/C markers; they are terminal metadata, not paintable text. */
+const stripOscAll = (s) => s.replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "");
 
 /**
  * Paint captured chrome sections as an SVG terminal snapshot.
@@ -162,7 +169,7 @@ const xmlEscape = (s) =>
  */
 export function toTerminalSvg({ background, foreground = "#E1E1E1", sections }) {
   const allLines = sections.flatMap((section) => section.lines);
-  const maxCols = Math.max(...allLines.map((l) => visibleWidth(stripOsc8(l))), 40);
+  const maxCols = Math.max(...allLines.map((l) => visibleWidth(stripOscAll(stripOsc8(l)))), 40);
   const width = Math.ceil(maxCols * CHAR_WIDTH + PAD * 2);
   const height = Math.ceil(
     PAD * 2 +
@@ -180,15 +187,19 @@ export function toTerminalSvg({ background, foreground = "#E1E1E1", sections }) 
     );
     y += LINE_HEIGHT;
     for (const rawLine of section.lines) {
-      const line = stripOsc8(rawLine);
+      const line = stripOscAll(stripOsc8(rawLine));
       let col = 0;
       for (const run of parseAnsiRuns(line)) {
-        const attrs = [`fill="${run.fg ?? foreground}"`];
+        // SGR 7 (inverse) swaps fg/bg at paint time; unset sides fall back to the
+        // terminal defaults (canvas background / foreground), as a real terminal does.
+        const paintFg = run.inverse ? (run.bg ?? background) : (run.fg ?? foreground);
+        const paintBg = run.inverse ? (run.fg ?? foreground) : run.bg;
+        const attrs = [`fill="${paintFg}"`];
         if (run.bold) attrs.push('font-weight="600"');
         if (run.italic) attrs.push('font-style="italic"');
         if (run.underline) attrs.push('text-decoration="underline"');
         const x = (PAD + col * CHAR_WIDTH).toFixed(1);
-        if (run.bg) parts.push(`<rect x="${x}" y="${y - 19}" width="${visibleWidth(run.text) * CHAR_WIDTH}" height="${LINE_HEIGHT}" fill="${run.bg}"/>`);
+        if (paintBg) parts.push(`<rect x="${x}" y="${y - 19}" width="${visibleWidth(run.text) * CHAR_WIDTH}" height="${LINE_HEIGHT}" fill="${paintBg}"/>`);
         parts.push(
           `<text x="${x}" y="${y}" xml:space="preserve" font-family=${JSON.stringify(MONO)} font-size="14" ${attrs.join(" ")}>${xmlEscape(run.text)}</text>`,
         );
@@ -213,7 +224,7 @@ export function contentPreviewSections(name) {
     fs.symlinkSync(path.join(ROOT, "themes"), path.join(runtime, "themes"), "dir");
     const result = spawnSync(process.execPath, [path.join(ROOT, "scripts", "render-content-preview.js"), name, path.join(runtime, "content.json")], {
       cwd: ROOT, encoding: "utf8", timeout: 10000,
-      env: { ...process.env, PI_CODING_AGENT_DIR: runtime, COLORTERM: "truecolor", TERM: "xterm-256color" },
+      env: { ...process.env, PI_CODING_AGENT_DIR: runtime, COLORTERM: "truecolor", TERM: "xterm-256color", FORCE_COLOR: "3" },
     });
     if (result.status !== 0) throw new Error(result.stderr || result.error?.message || "Content preview failed");
     return JSON.parse(fs.readFileSync(path.join(runtime, "content.json"), "utf8"));

@@ -1,4 +1,5 @@
 /** Real pi-open-tui renderer integration. Pass its installed package directory explicitly. */
+import "./preview-color-env.js";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -17,14 +18,32 @@ export async function renderOpenTuiPreviews(packageDir) {
   const base = path.join(root, ".scratch/test-tmp"); fs.mkdirSync(base, { recursive: true });
   // Node cannot strip TypeScript inside node_modules. Copy unmodified source to a local scratch directory.
   const stage = fs.mkdtempSync(path.join(base, "open-preview-"));
-  const source = path.join(packageDir, "extensions/open-tui");
-  const files = fs.readdirSync(source).filter(name => name.endsWith(".ts")).sort();
+  // 0.3.10 kept top-level .ts at the package root; 0.4.x moved sources under extensions/open-tui.
+  const modern = path.join(packageDir, "extensions/open-tui");
+  const source = fs.existsSync(modern) ? modern : packageDir;
+  const collect = (dir, rel = "") => {
+    const out = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
+      const relPath = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) { if (source === packageDir) continue; out.push(...collect(path.join(dir, entry.name), relPath)); }
+      else if (entry.isFile() && entry.name.endsWith(".ts")) out.push(relPath);
+    }
+    return out;
+  };
+  const files = collect(source).sort();
   const hash = createHash("sha256");
-  for (const name of files) { const bytes = fs.readFileSync(path.join(source, name)); hash.update(name); hash.update(bytes); fs.writeFileSync(path.join(stage, name), bytes); }
+  for (const rel of files) {
+    const bytes = fs.readFileSync(path.join(source, rel));
+    hash.update(rel); hash.update(bytes);
+    const dest = path.join(stage, rel);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, bytes);
+  }
   try {
     const load = name => import(pathToFileURL(path.join(stage, name)).href);
     const { installFooter } = await load("footer.ts");
-    const { OpenTuiEditor } = await load("editor.ts");
+    const editorModule = await load("editor.ts");
     const { OpenTuiHeader } = await load("header.ts");
     const { createInitialState, invalidateUsageCache } = await load("state.ts");
     const { DEFAULT_CONFIG } = await load("config.ts");
@@ -40,7 +59,7 @@ export async function renderOpenTuiPreviews(packageDir) {
         ui: { theme }, hasUI: true, cwd: "/workspace/项目/主题适配",
         model: { id: "claude-sonnet-4", name: "claude-sonnet-4", provider: "anthropic", contextWindow: 200000 },
         getContextUsage: () => ({ tokens: 48000, contextWindow: 200000, percent: 24 }),
-        sessionManager: { getCwd: () => "/workspace/项目/主题适配", getEntries: () => [], getSessionName: () => "Theme integration" },
+        sessionManager: { getCwd: () => "/workspace/项目/主题适配", getEntries: () => [], getSessionName: () => "Theme integration", getSessionId: () => "theme-integration", getLeafId: () => null },
       };
       const state = { ...createInitialState(), lastDoneIn: 3200 };
       state.git = { ...state.git, branch: "feature/主题适配", modified: 2, staged: 1 };
@@ -61,11 +80,23 @@ export async function renderOpenTuiPreviews(packageDir) {
         footerComponent?.dispose?.();
         footerComponent = factory?.(tui, theme, { ...footerData, onBranchChange: () => () => {} });
       };
-      const footer = installFooter(ctx, () => state, () => config, () => meta, { setRequestRender() {}, onBranchChange() {} });
+      const footer = installFooter(ctx, () => state, () => config, () => meta, { setRequestRender() {}, scheduleGitRefresh() {}, onBranchChange() {} });
       sections.push({ caption: `${name} + pi-open-tui ${pkg.version}: actual header (100 columns)`, lines: header.render(100) });
       for (const width of [80, 100, 160]) {
         const renderFooter = budget => ({ inlineLines: footer.renderInline(budget), extensionLines: footerComponent.render(budget) });
-        const editor = new OpenTuiEditor(tui, { borderColor: text => theme.fg("thinkingHigh", text), selectList: Pi.getSelectListTheme() }, { matches: () => false, getKeys: () => [] }, "block", { enabled: () => true, render: budget => renderFooter(budget).inlineLines });
+        const inlineFooter = { enabled: () => true, render: budget => footer.renderInline(budget) };
+        const editorTheme = { borderColor: text => theme.fg("thinkingHigh", text), selectList: Pi.getSelectListTheme() };
+        const keybindings = { matches: () => false, getKeys: () => [] };
+        let editor;
+        if (typeof editorModule.OpenTuiEditor === "function") {
+          editor = new editorModule.OpenTuiEditor(tui, editorTheme, keybindings, "block", inlineFooter);
+        } else {
+          // 0.4.x decorates a real Pi CustomEditor in place instead of exporting a wrapper class.
+          editor = new Pi.CustomEditor(tui, editorTheme, keybindings);
+          // pi-tui 0.84.x Editor lacks handleMouse (added in >=1.6); the static preview never dispatches mouse events.
+          if (typeof editor.handleMouse !== "function") editor.handleMouse = () => undefined;
+          editorModule.decorateOpenTuiEditor(editor, tui, { cursorStyle: "block", inlineFooter });
+        }
         editor.borderColor = text => theme.fg("thinkingHigh", text);
         editor.setText("请检查主题适配，并验证失败工具的输出。 / Review the theme integration.");
         const lines = [...editor.render(width), ...renderFooter(width).extensionLines];

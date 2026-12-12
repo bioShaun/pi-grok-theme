@@ -371,3 +371,102 @@ test("companion footer text meets 4.5:1 on terminal and editor surfaces", () => 
     }
   }
 });
+
+test("companion thinkingOff and thinkingText read as text on all companion surfaces", () => {
+  // Upstream (pi-open-tui >=0.3.10, verified 0.4.10) paints the effort label with
+  // effortColor(): "off"/unknown -> thinkingOff, and the thinking preview body with
+  // thinkingText. Both are small text, not decoration, on canvas/editor surfaces.
+  // P2: the day instance is gated too (its Off used to be borderMuted, unreadable).
+  for (const file of ["grok-open.json", "grok-open-day.json"]) {
+    const theme = loadTheme(file);
+    for (const token of ["thinkingOff", "thinkingText"]) {
+      for (const surface of ["terminalBg", "surface1", "surface2"]) {
+        assert.ok(contrastRatio(resolveColorValue(theme, theme.colors[token]), theme.vars[surface]) >= 4.5, `${file}: ${token} on ${surface}`);
+      }
+    }
+  }
+});
+
+test("dark themes keep the graphite reading hierarchy (no hex lock-in)", () => {
+  // Long-session scanability: titles above output but below body; user questions
+  // above running tools; success cards recede; off is the quietest ramp step;
+  // diff hues stay distinct from state colors; thinking body differs from comments.
+  // P2: the shared semantic layer carries this for every dark theme.
+  for (const file of ["grok-build.json", "grok-build-coding.json", "grok-open.json"]) {
+    const theme = loadTheme(file);
+    const lum = (token) => relativeLuminance(hexToRgb(resolveColorValue(theme, theme.colors[token])));
+    const varLum = (name) => relativeLuminance(hexToRgb(theme.vars[name]));
+    assert.ok(lum("toolTitle") > lum("toolOutput"), `${file}: tool titles must read above tool output`);
+    assert.ok(lum("toolOutput") < varLum("fg"), `${file}: tool output stays below body text`);
+    assert.ok(lum("userMessageBg") > lum("toolPendingBg"), `${file}: user questions must separate from running tools`);
+    assert.ok(lum("toolSuccessBg") < varLum("surface1"), `${file}: success cards recede below the general surface`);
+    assert.ok(lum("thinkingOff") < lum("thinkingMinimal"), `${file}: off is the quietest readable ramp step`);
+    assert.notEqual(resolveColorValue(theme, theme.colors.toolDiffAdded), resolveColorValue(theme, theme.colors.success), `${file}: diff added ≠ success state color`);
+    assert.notEqual(resolveColorValue(theme, theme.colors.toolDiffRemoved), resolveColorValue(theme, theme.colors.error), `${file}: diff removed ≠ error state color`);
+    assert.notEqual(resolveColorValue(theme, theme.colors.thinkingText), resolveColorValue(theme, theme.colors.syntaxComment), `${file}: thinking body ≠ comment color`);
+  }
+});
+
+test("day thinking ramp reads as text on all light surfaces", () => {
+  // P2: independently tuned on #EEEEEE; every effort step (Off included) is a
+  // readable footer label on canvas and editor surfaces, not decoration.
+  for (const file of ["grok-build-day.json", "grok-open-day.json"]) {
+    const theme = loadTheme(file);
+    for (const token of ["thinkingOff", "thinkingMinimal", "thinkingLow", "thinkingMedium", "thinkingHigh", "thinkingXhigh", "thinkingMax", "thinkingText"]) {
+      for (const surface of ["terminalBg", "surface1", "surface2"]) {
+        assert.ok(contrastRatio(resolveColorValue(theme, theme.colors[token]), theme.vars[surface]) >= 4.5, `${file}: ${token} on ${surface}`);
+      }
+    }
+  }
+});
+
+test("day themes keep the graphite reading hierarchy (light direction, no hex lock-in)", () => {
+  // On a light canvas prominence inverts: darker = stronger. Titles read darker
+  // than output but lighter than body; user questions sit darker than running
+  // tools; success recedes lighter than the general surface; Off is the lightest
+  // (quietest) readable ramp step.
+  for (const file of ["grok-build-day.json", "grok-open-day.json"]) {
+    const theme = loadTheme(file);
+    const lum = (token) => relativeLuminance(hexToRgb(resolveColorValue(theme, theme.colors[token])));
+    const varLum = (name) => relativeLuminance(hexToRgb(theme.vars[name]));
+    assert.ok(varLum("fg") < lum("toolTitle"), `${file}: body stays the strongest text`);
+    assert.ok(lum("toolTitle") < lum("toolOutput"), `${file}: tool titles must read above tool output`);
+    assert.ok(lum("userMessageBg") < lum("toolPendingBg"), `${file}: user questions must separate from running tools`);
+    assert.ok(lum("toolSuccessBg") > varLum("surface1"), `${file}: success cards recede above the general surface`);
+    assert.ok(lum("thinkingOff") > lum("thinkingMinimal"), `${file}: off is the quietest readable ramp step`);
+    assert.notEqual(resolveColorValue(theme, theme.colors.toolDiffAdded), resolveColorValue(theme, theme.colors.success), `${file}: diff added ≠ success state color`);
+    assert.notEqual(resolveColorValue(theme, theme.colors.toolDiffRemoved), resolveColorValue(theme, theme.colors.error), `${file}: diff removed ≠ error state color`);
+    assert.notEqual(resolveColorValue(theme, theme.colors.thinkingText), resolveColorValue(theme, theme.colors.syntaxComment), `${file}: thinking body ≠ comment color`);
+  }
+});
+
+test("omp status line stays readable on its background", () => {
+  // The shell status line paints short chrome labels on statusLineBg; treat them
+  // like warning/error chrome (3:1) and the separator as a structural line (3:1).
+  const ompDir = path.join(THEMES_DIR, "omp");
+  for (const file of fs.readdirSync(ompDir).filter((f) => f.endsWith(".json"))) {
+    const omp = JSON.parse(fs.readFileSync(path.join(ompDir, file), "utf8"));
+    const bg = resolveColorValue(omp, omp.colors.statusLineBg);
+    assert.ok(bg, `${file}: statusLineBg must be checkable`);
+    const tokens = ["statusLineSep", "pythonMode", "statusLineModel", "statusLinePath", "statusLineGitClean",
+      "statusLineGitDirty", "statusLineContext", "statusLineSpend", "statusLineStaged", "statusLineDirty",
+      "statusLineUntracked", "statusLineOutput", "statusLineCost", "statusLineSubagents"];
+    for (const token of tokens) {
+      const fg = resolveColorValue(omp, omp.colors[token]);
+      assert.ok(fg, `${file}: ${token} must be checkable`);
+      assert.ok(contrastRatio(fg, bg) >= 3.0, `${file}: ${token} on statusLineBg below 3:1`);
+    }
+  }
+});
+
+test("grok-open resolved colors match the user-selected Graphite snapshot", () => {
+  // Regression guard for the visual selection (2026-12-12): shared-palette
+  // refactors may rename vars, but every resolved token must stay identical.
+  const theme = loadTheme("grok-open.json");
+  const expected = JSON.parse(fs.readFileSync(path.resolve("test/fixtures/grok-open-graphite-colors.json"), "utf8"));
+  const resolved = {};
+  for (const [token, value] of Object.entries(theme.colors)) {
+    resolved[token] = value === "" ? null : resolveColorValue(theme, value);
+  }
+  assert.deepEqual(resolved, expected, "grok-open must keep the selected Graphite colors token-for-token");
+});

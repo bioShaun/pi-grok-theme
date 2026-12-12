@@ -1,13 +1,15 @@
 {
   "piVersion": "0.84.2",
   "package": "pi-open-tui",
-  "version": "0.3.10",
-  "sourceSha256": "5256d8a8c4eeea567cdc98b50ccf895b293a26478cdb0b038c0b315a0d984350",
+  "version": "0.4.10",
+  "sourceSha256": "9bacaf1f51920becfe0a92547b9c6e2d3d6f823db127181c2298109dea6506e6",
   "files": [
     "config.ts",
+    "copy-buttons.ts",
     "editor.ts",
+    "footer-segments.ts",
     "footer.ts",
-    "fullscreen-scroll.ts",
+    "git-refresh.ts",
     "git.ts",
     "header.ts",
     "icons.ts",
@@ -18,6 +20,8 @@
     "settings-command.ts",
     "state.ts",
     "telemetry.ts",
+    "tool-preview.ts",
+    "tool-view.ts",
     "utils.ts"
   ],
   "widths": [

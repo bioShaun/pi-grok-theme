@@ -6,7 +6,7 @@
 <text x="167.2" y="56" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(144,144,144)">⎇ main</text>
 <text x="16" y="96" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="11" letter-spacing="0.5" fill="rgba(128,128,128,0.9)">boxed header — existing style remains available</text>
 <text x="16.0" y="122" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(108,108,108)">╭─</text>
-<text x="32.8" y="122" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> GROK BUILD </text>
+<text x="32.8" y="122" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1" font-weight="600"> GROK BUILD </text>
 <text x="133.6" y="122" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(108,108,108)">─────────────────────────────────────────────────────────────────────────────────────╮</text>
 <text x="16.0" y="148" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="rgb(108,108,108)">│</text>
 <text x="24.4" y="148" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono',monospace" font-size="14" fill="#E1E1E1"> </text>

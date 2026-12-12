@@ -46,12 +46,14 @@ Activate with `/settings` → Theme, with `"theme": "grok-build-coding"` in sett
 | Theme | Best for | Highlights |
 |---|---|---|
 | **`grok-build-coding`** *(recommended)* | Daily development | Full syntax coloring: lavender keywords, blue functions, cyan types, green strings, orange numbers. |
-| **`grok-build`** | Calm, low-noise sessions | Restrained syntax (blue keywords, cyan types, green strings, amber numbers) on the same tinted surfaces. |
-| **`grok-build-day`** | Daylight and bright environments | Neutral `#EEEEEE` canvas, `#1A1A1A` text, darkened accents. |
-| **`grok-open`** | Companion mode, dark | Explicit body text and a thinking ramp that stays readable on canvas and editor surfaces. |
-| **`grok-open-day`** | Companion mode, light | Same, with darker effort hues. |
+| **`grok-build`** | Calm, low-noise sessions | Restrained syntax (blue keywords, cyan types, green strings, amber numbers) on the shared Graphite surfaces. |
+| **`grok-build-day`** | Daylight and bright environments | Neutral `#EEEEEE` canvas, `#1A1A1A` text, independently tuned light Graphite hierarchy and a fully readable effort ramp. |
+| **`grok-open`** | Companion mode, dark | Graphite color layer: titles above output, layered message/tool surfaces, soft pastel syntax and diffs, thinking ramp readable down to Off. |
+| **`grok-open-day`** | Companion mode, light | Independently tuned light Graphite hierarchy; every effort step reads as text, Off included. |
 
-All five share one set of tinted surfaces: cool-blue user messages and running tools, soft-red tool errors, blue selection and amber search highlights. Grays, tool titles and Markdown structure stay neutral (link URLs, list bullets, quote rails), so color is reserved for headings, inline code, links, diffs and the thinking ramp.
+All three dark themes (`grok-build`, `grok-build-coding`, `grok-open`) share the Graphite semantic layer: success cards recede below the general surface, running tools stay cold blue, failures dark red, and user messages sit a step brighter than running tools so the latest question is easy to find. Tool titles read above tool output but below body text; selection stays blue and search amber; diff hues are distinct from success/error state colors; and every thinking-ramp step — including Off, which upstream renders as text — clears 4.5:1 on canvas and editor surfaces. Syntax density stays per theme: minimal keeps restrained coloring, coding keeps the full lavender/blue/orange family, and grok-open uses its pastel family.
+
+The two day themes are tuned independently on `#EEEEEE` with the same hierarchy in the light direction (darker = stronger): titles darker than output, success receding lighter, user messages more saturated than running tools, and a fully readable effort ramp including Off. Markdown heading/code/link keep the day cyan/teal/blue identity.
 
 Switch with `/grok theme <name|alias>`; aliases are `coding`, `minimal`, `day`, `open`, `open-day`.
 

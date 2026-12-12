@@ -1,6 +1,11 @@
 /** @typedef {{ name: string, varsExtra?: Record<string,string>, colors: Record<string,string>, export: Record<string,string> }} ThemeOverlay */
 
-/** @type {ThemeOverlay} */
+/**
+ * grok-build (minimal). P2: references the shared Graphite semantic layer in
+ * palette-dark.js (tool hierarchy, surfaces, md structure, diff, thinking ramp).
+ * Restrained syntax density is this theme's identity and stays local.
+ * @type {ThemeOverlay}
+ */
 export const overlayBase = {
   name: "grok-build",
   colors: {
@@ -17,7 +22,7 @@ export const overlayBase = {
     muted: "muted",
     dim: "dim",
     text: "",
-    thinkingText: "muted",
+    thinkingText: "thinkingBody",
 
     selectedBg: "selectSurface",
     scrollbarThumb: "rule",
@@ -28,32 +33,33 @@ export const overlayBase = {
     userMessageBg: "userSurface",
     userMessageText: "fg",
 
-    customMessageBg: "surface1",
+    customMessageBg: "customSurface",
     customMessageText: "fg",
     customMessageLabel: "amber",
 
     toolPendingBg: "pendingSurface",
-    toolSuccessBg: "surface1",
+    toolSuccessBg: "successSurface",
     toolErrorBg: "errorSurface",
 
-    toolTitle: "toolAccent",
-    toolOutput: "fgSecondary",
+    toolTitle: "toolTitleFg",
+    toolOutput: "toolOutputFg",
 
-    mdHeading: "cyan",
-    mdLink: "blue",
+    mdHeading: "headingIce",
+    mdLink: "linkBlue",
     mdLinkUrl: "muted",
-    mdCode: "blue1",
+    mdCode: "codeMint",
     mdCodeBlock: "fg",
     mdCodeBlockBorder: "rule",
-    mdQuote: "fgSecondary",
-    mdQuoteBorder: "muted",
+    mdQuote: "quoteFg",
+    mdQuoteBorder: "quoteRule",
     mdHr: "rule",
-    mdListBullet: "muted",
+    mdListBullet: "listBulletFg",
 
-    toolDiffAdded: "green",
-    toolDiffRemoved: "red",
-    toolDiffContext: "muted",
+    toolDiffAdded: "diffAdded",
+    toolDiffRemoved: "diffRemoved",
+    toolDiffContext: "diffContext",
 
+    // Minimal syntax density: blue keywords, body-color functions, amber numbers.
     syntaxComment: "muted",
     syntaxKeyword: "blue",
     syntaxFunction: "fg",
@@ -64,13 +70,13 @@ export const overlayBase = {
     syntaxOperator: "fgSecondary",
     syntaxPunctuation: "fgSecondary",
 
-    thinkingOff: "borderMuted",
-    thinkingMinimal: "dim",
-    thinkingLow: "muted",
-    thinkingMedium: "fgSecondary",
-    thinkingHigh: "blue",
-    thinkingXhigh: "purple",
-    thinkingMax: "amber",
+    thinkingOff: "rampOff",
+    thinkingMinimal: "rampMinimal",
+    thinkingLow: "rampLow",
+    thinkingMedium: "rampMedium",
+    thinkingHigh: "rampHigh",
+    thinkingXhigh: "rampXhigh",
+    thinkingMax: "rampMax",
 
     bashMode: "amber",
   },

@@ -23,9 +23,10 @@ test("Theme JSON validation - all 3 themes", () => {
   assert.ok(minimalTheme.colors.accent);
   assert.ok(dayTheme.colors.accent);
 
-  // Validate Markdown heading is cyan across themes
-  assert.equal(codingTheme.colors.mdHeading, "cyan");
-  assert.equal(minimalTheme.colors.mdHeading, "cyan");
+  // P2: dark themes share the Graphite semantic layer (ice-blue headings);
+  // the day theme keeps its independently tuned cyan heading identity.
+  assert.equal(codingTheme.colors.mdHeading, "headingIce");
+  assert.equal(minimalTheme.colors.mdHeading, "headingIce");
   assert.equal(dayTheme.colors.mdHeading, "cyan");
 });
 
