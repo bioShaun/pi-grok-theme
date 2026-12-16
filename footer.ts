@@ -111,6 +111,16 @@ export interface FooterSegment {
  *    dropped — model may still shrink to its short name;
  * 4. truncate only as the final safety net.
  */
+const graphemeSegmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+function isPrintableAscii(str: string): boolean {
+  for (let i = 0; i < str.length; i++) {
+    const code = str.charCodeAt(i);
+    if (code < 0x20 || code > 0x7e) return false;
+  }
+  return true;
+}
+
 export function fitFooterSegments(
   segments: FooterSegment[],
   width: number,
@@ -119,19 +129,34 @@ export function fitFooterSegments(
   ellipsis = "…",
 ): string {
   if (width <= 0) return "";
-  const live = segments.map((seg) => ({ ...seg, text: preferCompact ? seg.compact ?? seg.wide : seg.wide, dropped: false }));
+  const sepWidth = visibleWidth(separator);
+  const live = segments.map((seg) => {
+    const text = preferCompact ? seg.compact ?? seg.wide : seg.wide;
+    return { ...seg, text, width: text ? visibleWidth(text) : 0, dropped: false };
+  });
   const row = () => live.filter((s) => !s.dropped && s.text).map((s) => s.text).join(separator);
+  const rowWidth = () => {
+    let total = 0;
+    let count = 0;
+    for (const s of live) {
+      if (!s.dropped && s.text) {
+        total += s.width;
+        count++;
+      }
+    }
+    return count > 1 ? total + (count - 1) * sepWidth : total;
+  };
   const ordered = [...live].sort((a, b) => b.priority - a.priority || live.indexOf(b) - live.indexOf(a));
   const operations = [
-    ...ordered.filter((s) => !s.required && s.compact === undefined).map((s) => () => { s.dropped = true; }),
-    ...ordered.filter((s) => s.compact !== undefined).map((s) => () => { s.text = s.compact!; }),
-    ...ordered.filter((s) => !s.required && s.compact !== undefined).map((s) => () => { s.dropped = true; }),
+    ...ordered.filter((s) => !s.required && s.compact === undefined).map((s) => () => { s.dropped = true; s.width = 0; }),
+    ...ordered.filter((s) => s.compact !== undefined).map((s) => () => { s.text = s.compact!; s.width = s.text ? visibleWidth(s.text) : 0; }),
+    ...ordered.filter((s) => !s.required && s.compact !== undefined).map((s) => () => { s.dropped = true; s.width = 0; }),
   ];
   for (const operation of operations) {
-    if (visibleWidth(row()) <= width) break;
+    if (rowWidth() <= width) break;
     operation();
   }
-  if (visibleWidth(row()) <= width) return row();
+  if (rowWidth() <= width) return row();
   // Allocate the remaining required fields in priority order, reserving a
   // visible character for each lower-priority field whenever space allows.
   const required = live.filter((s) => !s.dropped).sort((a, b) => a.priority - b.priority);
@@ -176,12 +201,13 @@ export function formatTokenCount(tokens: number): string {
 
 /** Shorten file path relative to HOME or CWD */
 export function formatCwd(cwd: string): string {
+  if (!cwd) return "";
   const home = os.homedir();
   if (cwd === home) return "~";
   if (cwd.startsWith(`${home}${path.sep}`)) {
     return `~${cwd.slice(home.length)}`;
   }
-  return path.basename(cwd);
+  return path.basename(cwd) || cwd;
 }
 
 
@@ -488,13 +514,17 @@ export function renderGrokFooter(
   const activity = segments.find((segment) => segment.id === "status");
   if (!preferCompact && width >= 80 && activity) {
     const region = 24;
-    const timer = activity.timer ?? "";
-    const labelBudget = region - (timer ? visibleWidth(timer) + 1 : 0);
+    const rawTimer = activity.timer ?? "";
+    const timer = visibleWidth(rawTimer) > region ? truncateToWidth(rawTimer, region, ellipsis) : rawTimer;
+    const timerWidth = visibleWidth(timer);
+    const labelBudget = region - (timerWidth > 0 ? timerWidth + 1 : 0);
     const detail = visibleWidth(activity.detail ?? "") <= labelBudget ? activity.detail! : activity.compact!;
-    const label = truncateToWidth(detail, Math.max(1, labelBudget), ellipsis);
-    const right = label + " ".repeat(Math.max(0, region - visibleWidth(label) - visibleWidth(timer))) + timer;
-    const left = fitFooterSegments(segments.filter((s) => s !== activity), width - region - 2, sep, false, ellipsis);
-    return [left + " ".repeat(width - region - visibleWidth(left)) + right];
+    const label = labelBudget > 0 ? truncateToWidth(detail, labelBudget, ellipsis) : "";
+    const labelWidth = visibleWidth(label);
+    const right = label + " ".repeat(Math.max(0, region - labelWidth - timerWidth)) + timer;
+    const rightWidth = Math.max(region, visibleWidth(right));
+    const left = fitFooterSegments(segments.filter((s) => s !== activity), Math.max(0, width - rightWidth - 2), sep, false, ellipsis);
+    return [left + " ".repeat(Math.max(0, width - rightWidth - visibleWidth(left))) + right];
   }
   return [fitFooterSegments(segments, width, sep, preferCompact, ellipsis)];
 }
@@ -569,12 +599,25 @@ export function installFooter(
 
 /** Keep the distinguishing tail without splitting display units. */
 export function shortenBranch(branch: string, width: number, ellipsis = "…"): string {
+  if (width <= 0) return "";
+  if (isPrintableAscii(branch)) {
+    if (branch.length <= width) return branch;
+    const ellipsisWidth = visibleWidth(ellipsis);
+    if (width <= ellipsisWidth) return width === ellipsisWidth ? ellipsis : truncateToWidth(ellipsis, width, "");
+    return ellipsis + branch.slice(-(width - ellipsisWidth));
+  }
   if (visibleWidth(branch) <= width) return branch;
-  const units = [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(branch)].map((s) => s.segment);
+  const ellipsisWidth = visibleWidth(ellipsis);
+  if (width <= ellipsisWidth) return width === ellipsisWidth ? ellipsis : truncateToWidth(ellipsis, width, "");
+  const units = [...graphemeSegmenter.segment(branch)].map((s) => s.segment);
   let tail = "";
-  for (const unit of units.reverse()) {
-    if (visibleWidth(ellipsis + unit + tail) > width) break;
+  let tailWidth = 0;
+  for (let i = units.length - 1; i >= 0; i--) {
+    const unit = units[i]!;
+    const unitWidth = visibleWidth(unit);
+    if (ellipsisWidth + unitWidth + tailWidth > width) break;
     tail = unit + tail;
+    tailWidth += unitWidth;
   }
   return ellipsis + tail;
 }

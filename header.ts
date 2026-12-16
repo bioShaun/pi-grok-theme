@@ -64,7 +64,7 @@ export function renderHeader(
   const title = options.showTitle === false ? "" : cut(chrome.bold(chrome.fg("text", " GROK BUILD ")), width - 3);
   const top = chrome.fg("dim", corners[0]! + h) + title + chrome.fg("dim", h.repeat(Math.max(0, width - 3 - visibleWidth(title))) + corners[1]);
   const content = cut(" " + parts.join(sep), width - 2);
-  return [top, chrome.fg("dim", v) + content + " ".repeat(width - 2 - visibleWidth(content)) + chrome.fg("dim", v), chrome.fg("dim", corners[2]! + h.repeat(width - 2) + corners[3])];
+  return [top, chrome.fg("dim", v) + content + " ".repeat(Math.max(0, width - 2 - visibleWidth(content))) + chrome.fg("dim", v), chrome.fg("dim", corners[2]! + h.repeat(width - 2) + corners[3])];
 }
 
 /**
@@ -77,6 +77,8 @@ export function installHeader(
   if (ctx.hasUI && typeof ctx.ui?.setHeader === "function") {
     try {
       ctx.ui.setHeader((_tui, theme) => {
+        let cachedKey: string | undefined;
+        let cachedLines: string[] | undefined;
         return {
           render: (width: number) => {
             let liveTheme: Theme | undefined;
@@ -85,9 +87,19 @@ export function installHeader(
             } catch {
               liveTheme = undefined;
             }
-            return renderHeader(ctx, width, options, liveTheme ?? theme);
+            const activeTheme = liveTheme ?? theme;
+            const branch = options.showBranch !== false ? options.getGitSnapshot?.().branch ?? "" : "";
+            const model = options.showModel !== false ? (ctx.model?.name || ctx.model?.id || "") : "";
+            const key = `${width}|${activeTheme?.name ?? ""}|${ctx.cwd}|${branch}|${model}|${options.style ?? "compact"}|${options.glyphDensity ?? "auto"}|${options.version ?? ""}|${options.showTitle !== false}`;
+            if (cachedLines && cachedKey === key) return cachedLines;
+            cachedKey = key;
+            cachedLines = renderHeader(ctx, width, options, activeTheme);
+            return cachedLines;
           },
-          invalidate: () => {},
+          invalidate: () => {
+            cachedKey = undefined;
+            cachedLines = undefined;
+          },
         };
       });
       return {
