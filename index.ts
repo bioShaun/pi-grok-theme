@@ -23,7 +23,7 @@ import {
   separatorForStyle,
 } from "./footer.ts";
 import { installHeader } from "./header.ts";
-import { WorkingStateController } from "./status.ts";
+import { formatDuration, WorkingStateController } from "./status.ts";
 import { createChromeTheme } from "./chrome-theme.ts";
 import { RenderClock, type RenderClockOptions } from "./render-clock.ts";
 import { applyCursorPolicy, resetCursorColor, resolveCursorPolicy } from "./cursor.ts";
@@ -96,6 +96,7 @@ export default function registerGrokBuildExtension(
   let companionActive = false;
   let lastChromeTheme: string | undefined | null = null;
   let lastTimerLabel = "";
+  let footerDirty = false;
   let lastShellSignature = "";
   let git: GitStatusProvider | undefined;
   let separatorStyle: SeparatorStyle = "dot";
@@ -128,8 +129,17 @@ export default function registerGrokBuildExtension(
     config.motion = motion;
     config.separator = separatorForStyle(separatorStyle, glyphDensity);
   }
+  function currentTimerKey(now = Date.now()): string {
+    const badge = statusController.getBadge(now, motion);
+    const turnKey = config.preset === "full" && badge.turnElapsedMs !== undefined
+      ? `|${formatDuration(badge.turnElapsedMs, motion)}`
+      : "";
+    return `${badge.label}${turnKey}`;
+  }
   function requestImmediate(): void {
-    lastTimerLabel = statusController.getBadge(Date.now(), motion).label;
+    if (footerYielded) return;
+    footerDirty = false;
+    lastTimerLabel = currentTimerKey();
     footerHandle?.requestRender();
   }
   function refreshGit(force = false): void {
@@ -153,9 +163,10 @@ export default function registerGrokBuildExtension(
     ...options.renderClock,
     requestRender: () => {
       refreshGit();
-      const label = statusController.getBadge(Date.now(), motion).label;
-      if (motion !== "quiet" || label !== lastTimerLabel) {
-        lastTimerLabel = label;
+      const timerKey = currentTimerKey();
+      if (footerDirty || timerKey !== lastTimerLabel) {
+        footerDirty = false;
+        lastTimerLabel = timerKey;
         footerHandle?.requestRender();
         options.renderClock?.requestRender?.();
       }
@@ -255,6 +266,8 @@ export default function registerGrokBuildExtension(
     try {
       restoreMessage();
       footerYielded = false;
+      footerDirty = false;
+      lastTimerLabel = "";
       lastShellSignature = "";
       git?.dispose();
       uiCtx = ctx;
@@ -352,8 +365,13 @@ export default function registerGrokBuildExtension(
         else if (!type || type.startsWith("text_") || type.startsWith("toolcall_")) statusController.startStreaming();
         else return;
         const changed = statusController.getState() !== previousState;
-        if (changed) requestImmediate();
-        else renderClock.markDirty();
+        if (!footerYielded) {
+          if (changed) requestImmediate();
+          else {
+            footerDirty = true;
+            renderClock.markDirty();
+          }
+        }
       }
     } catch (err) {
       console.error("[pi-grok-theme] message_update error:", err);
