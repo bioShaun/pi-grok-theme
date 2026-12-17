@@ -65,6 +65,8 @@ Themes are generated from `scripts/theme-src/` (palettes + overlays). Edit the s
 
 When an enabled pi-open-tui is detected at session start, it owns the header, footer, editor, working indicator and thinking peek. This package supplies theme colors, cursor color and the terminal title.
 
+**Footer development is frozen** and handed to pi-open-tui. This package no longer develops the footer; the existing standalone Footer code stays in place.
+
 ```text
 /grok theme open        # or: open-day
 /grok open-tui daily    # or: diagnostic
