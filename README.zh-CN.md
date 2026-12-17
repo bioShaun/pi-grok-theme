@@ -65,6 +65,8 @@ pi install . -l                                        # 从本地克隆安装
 
 会话启动时若检测到已启用的 pi-open-tui，Header、Footer、输入框、工作指示器与思考预览归它所有；本包提供主题颜色、光标颜色与终端标题。
 
+**底部栏冻结开发，后续交给 pi-open-tui。** 本包不再开发底部栏（Footer），现有独立模式的 Footer 代码保留。
+
 ```text
 /grok theme open        # 或 open-day
 /grok open-tui daily    # 或 diagnostic

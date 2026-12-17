@@ -13,6 +13,8 @@ Grok 提供主题、光标颜色和终端标题；pi-open-tui 负责 Header、Fo
 
 **不要**在配合模式下重做 Footer/Header chrome、Git 计数、时钟或工作动画——那是重复劳动，且会与对方抢占界面。独立模式（standalone）的 chrome 代码仍保留，但新的视觉优化应优先落在主题 token 上，让两种模式同时受益。
 
+**底部栏冻结开发，后续交给 pi-open-tui。** 本仓不再开发底部栏（Footer），现有独立模式的 Footer 代码保留。
+
 主题 JSON 由 `scripts/theme-src/`（palette + overlay）生成：改源头 → `npm run build:themes` → `npm run previews` → `npm test`。不要手改 `themes/*.json`。
 
 ## 启用
